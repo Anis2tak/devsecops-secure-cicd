@@ -1,0 +1,36 @@
+name: Trivy Docker Security Scan
+
+on:
+  push:
+    paths:
+      - "Dockerfile"
+      - "requirements.txt"
+      - "app.py"
+      - ".github/workflows/trivy-scan.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trivy-scan:
+    name: Scan Docker Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          docker build -t devsecops-flask:trivy .
+
+      - name: Scan image with Trivy
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: "devsecops-flask:trivy"
+          format: "table"
+          vuln-type: "os,library"
+          severity: "HIGH,CRITICAL"
+          exit-code: "1"
+          ignore-unfixed: true
