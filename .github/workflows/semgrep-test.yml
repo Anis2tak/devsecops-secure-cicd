@@ -13,7 +13,6 @@ permissions:
 
 jobs:
   semgrep-test:
-    name: Detect Vulnerable Code
     runs-on: ubuntu-latest
 
     steps:
@@ -26,9 +25,13 @@ jobs:
           python-version: "3.12"
 
       - name: Install Semgrep
-        run: |
-          python -m pip install semgrep
+        run: python -m pip install semgrep
 
-      - name: Run Semgrep Security Gate
+      - name: Verify vulnerable file exists
         run: |
-          semgrep scan --error --config .semgrep/python-security.yml security-tests/vulnerable_example.py
+          ls -l security-tests/
+          cat security-tests/vulnerable_example.py
+
+      - name: Run Semgrep
+        run: |
+          semgrep scan --config .semgrep/python-security.yml --error security-tests/vulnerable_example.py

@@ -1,11 +1,7 @@
 rules:
   - id: python-dangerous-eval
-    message: "Security risk: avoid eval() on untrusted input."
-    severity: ERROR
     languages:
       - python
+    severity: ERROR
+    message: "Dangerous eval() detected"
     pattern: eval(...)
-    metadata:
-      category: security
-      technology:
-        - python
