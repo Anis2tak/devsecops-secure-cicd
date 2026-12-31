@@ -1,0 +1,7 @@
+FROM eclipse-temurin:17-jre
+
+WORKDIR /demo
+
+ADD https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/2.14.1/log4j-core-2.14.1.jar /demo/log4j-core-2.14.1.jar
+
+CMD ["java", "-version"]

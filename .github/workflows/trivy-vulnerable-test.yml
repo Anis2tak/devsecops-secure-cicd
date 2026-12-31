@@ -1,0 +1,36 @@
+name: Trivy Vulnerable Image Test
+
+on:
+  push:
+    paths:
+      - "security-tests/Dockerfile.trivy-vulnerable"
+      - ".github/workflows/trivy-vulnerable-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  vulnerable-security:
+    name: Scan Vulnerable Docker Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build vulnerable image
+        run: |
+          docker build \
+            -f security-tests/Dockerfile.trivy-vulnerable \
+            -t trivy-vulnerable:demo .
+
+      - name: Scan vulnerable image
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: "trivy-vulnerable:demo"
+          format: "table"
+          vuln-type: "os,library"
+          severity: "HIGH,CRITICAL"
+          exit-code: "1"
+          ignore-unfixed: false
