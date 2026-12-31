@@ -1,0 +1,10 @@
+title = "DevSecOps Security Testing Rules"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "demo-fake-credentials"
+description = "Detect intentionally exposed fake credentials"
+regex = '''DEMO_(PASSWORD|TOKEN|APIKEY|DB_PASSWORD|JWT_TOKEN|PRIVATE_KEY|HASH_SHA256|AWS_ACCESS_KEY|AWS_SECRET_KEY|WEBHOOK_SECRET)_[A-Za-z0-9]+'''
+keywords = ["DEMO_"]
